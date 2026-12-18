@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>트윈패밀리 협업 미디어킷</title>
+<meta name="description" content="릴스 한 편에 댓글 1.7만 개. 올해 협업 50여 건, 영상 공모전 3회 수상. 직접 해보는 체험형과 AI 제작형, 두 가지로 협업해요.">
+<meta property="og:title" content="트윈패밀리 협업 미디어킷">
+<meta property="og:description" content="릴스 한 편에 댓글 1.7만 개, 올해 협업 50여 건">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF; --panel:#F2F4F6; --line:#E5E8EB;
+  --text:#191F28; --sub:#4E5968; --hint:#8B95A1;
+  --blue:#3182F6; --blue-soft:#E8F3FF; --on-blue:#FFFFFF;
+  --dark:#191F28; --dark-sub:#B0B8C1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#17171C;--panel:#22222A;--line:#33333D;--text:#FFFFFF;--sub:#C3C3C6;--hint:#9E9EA4;--blue:#4593FC;--blue-soft:#1F2C40;--on-blue:#FFFFFF;--dark:#2C2C35;--dark-sub:#B0B8C1;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+.wrap{width:min(1040px,100% - 48px);margin-inline:auto}
+
+/* 내비 */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.12rem;letter-spacing:-.03em}
+.menu{display:none;gap:28px;font-size:.95rem;color:var(--sub);font-weight:500}
+@media(min-width:760px){.menu{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:12px;background:var(--blue);color:var(--on-blue)}
+.btn.s{height:38px;padding:0 14px;font-size:.92rem;border-radius:10px}
+.btn.l{height:56px;padding:0 28px;font-size:1.06rem;border-radius:16px}
+
+/* 히어로 */
+.hero{padding:28px 0 36px}
+.hero h1{font-size:clamp(1.6rem,6.7vw,3.5rem);font-weight:700;line-height:1.3;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .desc{color:var(--sub);margin-top:12px;font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px;background:var(--panel);border-radius:24px;padding:24px;margin-top:24px}
+.stats span{display:block;color:var(--sub);font-size:.9rem;font-weight:500}
+.stats b{display:block;font-size:clamp(1.9rem,8vw,2.9rem);font-weight:700;line-height:1.2;letter-spacing:-.03em}
+.stats .hot b{color:var(--blue)}
+.stats a.hot span::after{content:" ↗";color:var(--hint)}
+.note{color:var(--hint);font-size:.84rem;margin-top:12px}
+.brands{margin-top:14px;color:var(--sub);font-size:.92rem}
+.brands b{color:var(--text);font-weight:600}
+.hero .btn{margin-top:22px;width:100%}
+@media(min-width:760px){
+  .hero{padding:72px 0 80px;text-align:center}
+  .hero .desc{font-size:1.25rem;margin-top:18px}
+  .stats{grid-template-columns:repeat(4,1fr);padding:40px 32px;margin-top:48px;border-radius:32px}
+  .hero .btn{width:auto;margin-top:36px}
+}
+
+/* 섹션 */
+.sec{padding:56px 0}
+@media(min-width:760px){.sec{padding:96px 0}}
+.sec + .sec{padding-top:0}
+.label{color:var(--blue);font-weight:700;font-size:1rem}
+.sec h2{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:700;line-height:1.35;letter-spacing:-.03em;margin-top:8px}
+.sec .lead{color:var(--sub);margin-top:12px}
+
+/* 이유 3가지 */
+.why{display:grid;gap:12px;margin-top:28px}
+@media(min-width:760px){.why{grid-template-columns:repeat(3,1fr);gap:20px}}
+.why > div{background:var(--panel);border-radius:20px;padding:24px 22px}
+.why .n{color:var(--blue);font-size:clamp(1.9rem,7vw,2.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.why h3{font-size:1.12rem;font-weight:700;margin-top:6px;line-height:1.4}
+.why p{color:var(--sub);font-size:.95rem;margin-top:8px}
+
+/* 협업 방식 2트랙 */
+.tracks{display:grid;gap:12px;margin-top:28px}
+@media(min-width:760px){.tracks{grid-template-columns:1fr 1fr;gap:20px}}
+.track{background:var(--panel);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.track .pic{position:relative}
+.track .pic img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 40%}
+.track .pic .badge{position:absolute;left:14px;bottom:14px;background:rgba(25,31,40,.78);color:#fff;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.track .body{padding:24px 22px 24px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;font-size:.82rem;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}
+.track h3{font-size:1.35rem;font-weight:700;line-height:1.4;letter-spacing:-.02em;margin-top:12px}
+.track p{color:var(--sub);margin-top:8px;font-size:.97rem}
+.track ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.track li{background:var(--bg);border-radius:10px;padding:7px 12px;font-size:.9rem;font-weight:600}
+.track .proof{margin-top:auto;padding-top:20px}
+.track .proof a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px;font-size:.93rem}
+.track .proof a + a{margin-top:8px}
+.track .proof b{font-weight:700}
+.track .proof span{color:var(--blue);font-weight:600;white-space:nowrap}
+.track.ai{background:var(--dark);color:#fff}
+.track.ai p{color:var(--dark-sub)}
+.track.ai .tag{background:rgba(69,147,252,.2);color:#8FBEFF}
+.track.ai li{background:rgba(255,255,255,.08)}
+.track.ai .top{padding:28px 22px 0}
+.track.ai p.big{color:#fff;font-size:clamp(2.4rem,9vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.track.ai .big small{display:block;font-size:.9rem;font-weight:500;color:var(--dark-sub);letter-spacing:-.01em;margin-top:6px}
+.track.ai .proof div{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;font-size:.9rem;color:#E5E8EB}
+.track.ai .proof div b{color:#fff}
+
+.track.ai .short{margin-top:20px;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06)}
+.track.ai .short iframe{width:100%;height:100%;border:0;display:block}
+.track.ai .yt-link{display:inline-block;margin-top:10px;color:#8FBEFF;font-weight:600;font-size:.92rem}
+@media(min-width:760px){.track.ai .short{margin-inline:auto}.track.ai .yt-link{align-self:center}}
+
+
+/* 트랙 대표 영상 */
+.track .big1{font-size:clamp(2.2rem,8vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:14px;color:var(--blue)}
+.track .big1 small{display:block;font-size:.9rem;font-weight:500;color:var(--sub);letter-spacing:-.01em;margin-top:6px}
+.track.ai .big1{color:#fff}
+.track.ai .big1 small{color:var(--dark-sub)}
+.reel1{margin-top:20px;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--bg)}
+.reel1 iframe{width:100%;height:100%;border:0;display:block}
+.ig-link{display:inline-block;margin-top:10px;color:var(--blue);font-weight:600;font-size:.92rem}
+@media(min-width:760px){.reel1{margin-inline:auto}.ig-link{align-self:center}}
+
+/* 협업 사례 */
+.tabs{display:flex;gap:8px;margin-top:24px;overflow-x:auto}
+.tabs button{font:inherit;font-weight:600;font-size:.95rem;border:0;cursor:pointer;height:40px;padding:0 16px;border-radius:999px;background:var(--panel);color:var(--sub);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:760px){.cases{grid-template-columns:repeat(4,1fr);gap:16px}}
+.case{background:var(--panel);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px;transition:background .15s}
+.case:hover{background:var(--blue-soft)}
+.case[hidden]{display:none}
+.case .k{color:var(--hint);font-size:.82rem;font-weight:500}
+.case .t{font-weight:700;font-size:1rem;line-height:1.4}
+.case .v{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px}
+.case .v b{font-size:clamp(1.6rem,6vw,2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.case .v b.sm{font-size:1.2rem}
+.case .v em{font-style:normal;color:var(--sub);font-size:.86rem}
+.case .go{color:var(--blue);font-size:.86rem;font-weight:600;margin-top:4px}
+.case:first-child{background:var(--blue);color:#fff}
+.case:first-child .k,.case:first-child .v em{color:rgba(255,255,255,.8)}
+.case:first-child .go{color:#fff}
+
+.track .can{font-size:.92rem;margin-top:12px}
+.track .pick-h{color:var(--text);font-weight:700;font-size:.95rem;margin-top:20px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:8px 12px;transition:background .15s,color .15s,border-color .15s}
+.pick:hover{border-color:var(--blue)}
+.pick[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* 업체 전용 페이지 */
+.custom{margin-top:12px;background:var(--blue-soft);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+@media(min-width:760px){.custom{flex-direction:row;align-items:center;justify-content:space-between;margin-top:20px;padding:24px 28px}}
+.custom p{font-weight:600}
+.custom p small{display:block;color:var(--sub);font-weight:500;font-size:.9rem;margin-top:2px}
+.custom .links{display:flex;gap:8px;flex-wrap:wrap}
+.custom .links a{background:var(--bg);color:var(--blue);font-weight:600;font-size:.9rem;border-radius:10px;padding:9px 14px;white-space:nowrap}
+
+/* 자주 묻는 질문 */
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 36px 20px 0;font-weight:600;font-size:1.04rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--hint);border-bottom:2px solid var(--hint);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{color:var(--sub);padding:0 0 20px;font-size:.97rem}
+.faq details p b{color:var(--text)}
+
+/* 문의 */
+.cta{background:var(--blue);color:var(--on-blue);border-radius:28px;padding:40px 28px;margin:8px 0 56px}
+.cta h2{font-size:clamp(1.4rem,5.6vw,2.4rem);font-weight:700;line-height:1.35;letter-spacing:-.03em}
+.cta p{opacity:.88;margin-top:10px}
+.cta .btn{background:#fff;color:#1B64DA;margin-top:24px}
+.cta .mail{display:block;margin-top:14px;opacity:.9;font-size:.95rem;word-break:break-all}
+.cta .ch{margin-top:20px;font-size:.88rem;opacity:.85}
+@media(min-width:760px){.cta{padding:72px 64px;text-align:center;border-radius:40px;margin-bottom:96px}}
+
+/* 스크롤 등장 */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="상단">
+  <div class="wrap">
+    <a class="logo" href="#">트윈패밀리</a>
+    <div class="menu">
+      <a href="#why">왜 트윈패밀리</a>
+      <a href="#tracks">협업 방식</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a class="btn s" href="#contact">협업 문의하기</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>릴스 한 편에 댓글 1.7만 개,<br><em>엄마들이 예약을 묻는 계정</em>이에요</h1>
+    <p class="desc">12살·9살 두 딸과 1년에 26번 여행하는 워킹맘 크리에이터, 트윈패밀리예요.</p>
+
+    <div class="stats">
+      <a class="hot" href="https://www.instagram.com/reel/DBOUduJC3tz/" target="_blank" rel="noopener"><span>기차여행 릴스 조회수</span><b>81.4만</b></a>
+      <div class="hot"><span>같은 릴스 댓글</span><b>1.7만</b></div>
+      <div><span>2026년 협업·광고</span><b>50여 건</b></div>
+      <div><span>숏폼·영상 공모전</span><b>3회 수상</b></div>
+    </div>
+    <p class="note">인스타그램 통계 기준, 2026년 12월에 정리했어요.</p>
+    <p class="brands">함께한 곳 <b>롯데</b> · <b>마이리얼트립</b> · <b>트립닷컴</b> · <b>지자체 여행 지원 프로그램 7회</b> · <b>서포터즈 4곳</b></p>
+
+    <a class="btn l" href="#contact">협업 문의하기</a>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="why">
+  <div class="wrap rise">
+    <p class="label">왜 트윈패밀리</p>
+    <h2>팔로워 수보다<br>누가, 얼마나 움직이는지 보세요</h2>
+    <div class="why">
+      <div>
+        <p class="n">90.5%</p>
+        <h3>여행을 고르고 결제하는 엄마들</h3>
+        <p>팔로워 3.3만 명 중 88%가 35~54세, 99%가 한국에 살아요. 아이 있는 집 여행 결정권자에게 바로 닿아요.</p>
+      </div>
+      <div>
+        <p class="n">26회</p>
+        <h3>1년 동안 직접 다닌 가족여행</h3>
+        <p>해외 3번, 국내 23번. 캠핑 13년 차에 스키·낚시·3km 마라톤까지, 말이 아니라 경험으로 추천해요.</p>
+      </div>
+      <div>
+        <p class="n">1,200명+</p>
+        <h3>릴스 다음까지 이어지는 동선</h3>
+        <p>댓글 → DM → 여행 정보 톡방으로 이어져요. 한 번 보고 끝나지 않고 예약 직전까지 다시 보여드려요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tracks">
+  <div class="wrap rise">
+    <p class="label">협업 방식</p>
+    <h2>가까운 곳은 직접 가고,<br>먼 곳은 AI로 미리 보여드려요</h2>
+    <div class="tracks">
+      <article class="track">
+        <div class="body">
+          <span class="tag">1 · 직접 체험형</span>
+          <p class="big1"><span id="rN">81.4만</span><small id="rL">기차여행 상품 소개 릴스 조회수</small></p>
+          <h3>두 딸이 처음 해보는 순간을<br>그대로 담아요</h3>
+          <p>서울·근교와 온라인 중심이에요. 부모들은 광고가 아니라 "우리 애도 저렇게 하겠구나"로 봐요.</p>
+          <p class="can">5성 호텔·리조트, 스키강습·워터파크, 공연·전시, 여행 패키지, 어린이 경제교육까지 함께해요.</p>
+          <p class="pick-h">업종을 눌러 릴스를 바꿔 보세요</p>
+          <div class="picks" role="group" aria-label="협업 릴스 고르기"><button type="button" class="pick" aria-pressed="true" data-id="DBOUduJC3tz" data-n="81.4만" data-l="기차여행 상품 소개 릴스 조회수">기차여행</button><button type="button" class="pick" aria-pressed="false" data-id="Dbcu4RABjGw" data-n="8.3만" data-l="투어 상품 체험 릴스 조회수">투어</button><button type="button" class="pick" aria-pressed="false" data-id="DDjwGcWSgVe" data-n="4.2만" data-l="엘리시안 강촌 스키강습 릴스 조회수">스키강습</button><button type="button" class="pick" aria-pressed="false" data-id="DPwQrxfkvEL" data-n="1.7만" data-l="괌 가족여행 패키지 릴스 조회수">괌 패키지</button><button type="button" class="pick" aria-pressed="false" data-id="DK9hiiMSg4k" data-n="1.4만" data-l="파라다이스시티 숙박 릴스 조회수">파라다이스시티</button><button type="button" class="pick" aria-pressed="false" data-id="DLCquony4JR" data-n="1.4만" data-l="강원 로미지안가든 숙박 릴스 조회수">로미지안가든</button></div>
+          <div class="reel1"><iframe id="rF" src="https://www.instagram.com/reel/DBOUduJC3tz/embed" title="트윈패밀리 협업 릴스" loading="lazy"></iframe></div>
+          <a class="ig-link" id="rA" href="https://www.instagram.com/reel/DBOUduJC3tz/" target="_blank" rel="noopener">인스타그램에서 보기 →</a>
+          <div class="proof">
+            <a href="https://twincouple.github.io/ski/" target="_blank" rel="noopener"><b>스키강습 협업 사례</b><span>보기 →</span></a>
+            <a href="https://twincouple.github.io/chiangmai/" target="_blank" rel="noopener"><b>치앙마이 2027 협업</b><span>보기 →</span></a>
+            <a href="https://m.blog.naver.com/twin_couple/224436510753" target="_blank" rel="noopener"><b>롯데호텔 숙박 블로그 후기</b><span>보기 →</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="track ai">
+        <div class="body">
+          <span class="tag">2 · AI 콘텐츠 제작형</span>
+          <p class="big1">3회 수상<small>숏폼·영상 공모전, AI 앱 2종 직접 개발</small></p>
+          <h3>자료만 보내 주시면<br>가족여행 장면으로 만들어요</h3>
+          <p>해외나 먼 지역도 촬영 일정 없이 진행해요. 브랜드 사진·영상을 받아 엄마가 고민하는 장면으로 바꿔요.</p>
+          <ul>
+            <li>해외 호텔·리조트</li><li>관광청·테마파크</li><li>해외 패키지·항공</li><li>지방 축제·숙소</li>
+          </ul>
+          <div class="short"><iframe src="https://www.youtube-nocookie.com/embed/sFXZFW02CBc" title="트윈패밀리 AI 제작 숏폼 샘플" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <a class="yt-link" href="https://youtube.com/shorts/sFXZFW02CBc" target="_blank" rel="noopener">AI 제작 샘플 유튜브에서 보기 →</a>
+          <div class="proof">
+            <div><b>AI 제작은 숨기지 않아요.</b> "브랜드 자료로 만든 AI 미리보기"로 표기해서, 시청자 신뢰를 브랜드 신뢰로 이어가요.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="custom">
+      <p>문의 주시면 업체 전용 소개 페이지를 따로 만들어 드려요<small>업종에 맞는 사례와 수치만 골라 담아요.</small></p>
+      <div class="links">
+        <a href="https://twincouple.github.io/ski/" target="_blank" rel="noopener">예시 · 스키</a>
+        <a href="https://twincouple.github.io/chiangmai/" target="_blank" rel="noopener">예시 · 치앙마이</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap rise">
+    <p class="label">자주 묻는 질문</p>
+    <h2>고민하실 만한 것,<br>먼저 답해 드릴게요</h2>
+    <div class="faq">
+      <details>
+        <summary>팔로워 3.3만이면 작지 않나요?</summary>
+        <p>숫자는 크지 않지만 반응이 커요. <b>기차여행 릴스 한 편이 조회 81.4만, 댓글 1.7만 개</b>가 나왔고, 대부분 "어디예요?", "예약 어떻게 해요?" 같은 질문이었어요. 팔로워 대부분이 아이 있는 35~54세 엄마라 버려지는 노출이 적어요.</p>
+      </details>
+      <details>
+        <summary>AI 콘텐츠면 신뢰가 떨어지지 않나요?</summary>
+        <p>직접 다녀온 척하지 않아요. <b>AI 제작물은 항상 AI 표기</b>를 하고, 브랜드 자료 기반이라고 밝혀요. 실제로 가볼 계획이 생기면 체험형 후속 콘텐츠로 이어갈 수도 있어요.</p>
+      </details>
+      <details>
+        <summary>일정은 어떻게 맞추나요?</summary>
+        <p>직장인 가족이라 <b>주말·공휴일·방학</b>에 움직여요. 체험형은 업체 일정에 맞춰 날짜를 잡고, AI 제작형은 자료를 받은 날부터 바로 시작해요.</p>
+      </details>
+      <details>
+        <summary>무엇을 받을 수 있고, 비용은요?</summary>
+        <p>기본은 <b>릴스 1편 또는 네이버 블로그 1편</b>이에요. 유튜브·스레드·스토리·톡방 공유, 브랜드 채널용 원본 제공은 필요하신 만큼 더해요. 구성과 비용은 메일로 맞춤 제안드려요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="contact">
+  <section class="cta rise">
+    <h2>엄마들이 저장하고 묻는 콘텐츠,<br>트윈패밀리가 만들어 드릴게요</h2>
+    <p>브랜드와 원하는 방식(직접 체험형·AI 제작형)을 알려 주세요.</p>
+    <a class="btn l" href="mailto:twin.couple.family@gmail.com?subject=%5B%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%ED%8A%B8%EC%9C%88%ED%8C%A8%EB%B0%80%EB%A6%AC">메일로 문의하기</a>
+    <a class="mail" href="mailto:twin.couple.family@gmail.com">twin.couple.family@gmail.com</a>
+    <p class="ch">인스타그램 · 유튜브 · 네이버 클립 · 네이버 블로그 · 스레드 · 여행 정보 톡방</p>
+  </section>
+</div>
+</main>
+
+<script>
+(function(){
+  var ps=document.querySelectorAll('.pick'),f=document.getElementById('rF'),n=document.getElementById('rN'),l=document.getElementById('rL'),a=document.getElementById('rA');
+  ps.forEach(function(b){b.addEventListener('click',function(){
+    if(b.getAttribute('aria-pressed')==='true')return;
+    ps.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var id=b.dataset.id;
+    f.src='https://www.instagram.com/reel/'+id+'/embed';
+    a.href='https://www.instagram.com/reel/'+id+'/';
+    n.textContent=b.dataset.n; l.textContent=b.dataset.l;
+  })});
+})();
+(function(){
+  var els=document.querySelectorAll('.rise');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
